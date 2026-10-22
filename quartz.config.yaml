@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: blogcl.pages.dev
+  baseUrl: blog.296020.xyz
   ignorePatterns:
     - private
     - templates
