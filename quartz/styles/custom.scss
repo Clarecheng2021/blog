@@ -1,3 +1,105 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+.ex-index {
+  font-size: .94rem;
+  line-height: 1.5;
+  min-height: 0;
+  a, summary {
+    display: flex;
+    align-items: baseline;
+    cursor: pointer;
+    padding: .45rem .35rem;
+    color: var(--darkgray);
+    font-weight: 500;
+    border-radius: .35rem;
+    text-decoration: none;
+    transition: background-color .15s;
+  }
+  a:hover, summary:hover, .ex-question[aria-current] {
+    background: var(--highlight);
+    color: var(--secondary);
+  }
+  .ex-top {
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.16rem;
+    small { font-size: .8rem; font-weight: 500; color: var(--gray); }
+  }
+  .ex-part {
+    margin-top: 1rem;
+    font-size: .83rem;
+    font-weight: 700;
+    color: var(--secondary);
+    letter-spacing: .04em;
+  }
+  summary { list-style: none; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary span, .ex-question span {
+    flex: 0 0 3.5rem;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+    font-size: .87rem;
+  }
+  .ex-question {
+    border-left: 2px solid var(--lightgray);
+    border-radius: 0 .3rem .3rem 0;
+    margin-left: .65rem;
+    padding-left: .85rem;
+    font-size: .9rem;
+    span { flex-basis: 2.85rem; }
+  }
+  .ex-question[aria-current] { border-color: var(--secondary); font-weight: 700; }
+}
+.ex-side {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  #ex-toggle, label { display: none; }
+  summary::after {
+    content: "";
+    margin: 0 .25rem 0 auto;
+    width: .36rem;
+    height: .36rem;
+    border-right: 1.5px solid var(--gray);
+    border-bottom: 1.5px solid var(--gray);
+    transform: translateY(-.2rem) rotate(-45deg);
+  }
+  details[open] summary::after { transform: translateY(-.25rem) rotate(45deg); }
+}
+.ex-full {
+  margin: 1.5rem 0;
+  .ex-part { font-size: 1.2rem; border-bottom: 1px solid var(--lightgray); border-radius: 0; }
+  summary { font-size: 1.06rem; margin-top: .8rem; }
+  summary::after { content: "＋"; margin-left: auto; color: var(--secondary); }
+  details[open] summary::after { content: "−"; }
+  .ex-question { font-size: 1rem; }
+}
+article :is(h2,h3):target { background: var(--highlight); scroll-margin-top: 1em; }
+@media all and ($mobile) {
+  .left.sidebar .page-title { font-size: 1.02rem; }
+  .ex-side {
+    overflow: visible;
+    margin-left: .5rem;
+    flex: none;
+    label { display: block; cursor: pointer; color: var(--secondary); font-weight: 700; padding: .5rem .25rem; }
+    #ex-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+    #ex-toggle:focus-visible + label { outline: 2px solid var(--secondary); }
+    .ex-list { display: none; }
+    #ex-toggle:checked ~ .ex-list {
+      display: block;
+      position: absolute;
+      z-index: 30;
+      right: 1rem;
+      left: 1rem;
+      max-height: 72vh;
+      overflow-y: auto;
+      background: var(--light);
+      padding: 1rem;
+      box-shadow: 0 8px 30px #0002;
+      border: 1px solid var(--lightgray);
+      border-radius: .8rem;
+    }
+  }
+}

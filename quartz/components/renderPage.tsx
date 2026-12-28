@@ -100,6 +100,12 @@ export function pageResources(
   }
 
   resources.js.push({
+    src: joinSegments(baseDir, "static/exercise-index.js"),
+    loadTime: "afterDOMReady",
+    moduleType: "module",
+    contentType: "external",
+  })
+  resources.js.push({
     src: joinSegments(baseDir, postscriptFile),
     loadTime: "afterDOMReady",
     moduleType: "module",

@@ -1,5 +1,6 @@
 import { PageFrame, PageFrameProps } from "./types"
 import HeaderConstructor from "../Header"
+import { ExerciseIndex } from "../ExerciseIndex"
 
 const Header = HeaderConstructor()
 
@@ -27,6 +28,7 @@ export const DefaultFrame: PageFrame = {
           {left.map((BodyComponent) => (
             <BodyComponent {...componentData} />
           ))}
+          <ExerciseIndex />
         </div>
         <div class="center">
           <div class="page-header">
@@ -42,6 +44,7 @@ export const DefaultFrame: PageFrame = {
             </div>
           </div>
           <Content {...componentData} />
+          {componentData.fileData.slug === "index" && <ExerciseIndex full />}
           <hr />
           <div class="page-footer">
             {afterBody.map((BodyComponent) => (
